@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    container_name: local-codebase-assistant-api
+    ports:
+      - "8000:8000"
+    environment:
+      CBA_OLLAMA_BASE_URL: "http://ollama:11434"
+      CBA_OLLAMA_MODEL: "deepseek-coder"
+    volumes:
+      - ./repo_storage:/app/repo_storage
+      - ./vector_store:/app/vector_store
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: local-codebase-assistant-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:
+
